@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OakAcreditacion")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32375f844fb78654efd8415e60a7500383fe2ea1")]
 [assembly: System.Reflection.AssemblyProductAttribute("OakAcreditacion")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OakAcreditacion")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

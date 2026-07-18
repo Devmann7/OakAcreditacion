@@ -30,7 +30,10 @@
         RowSpacing="24">
 
         <!-- Encabezado -->
-        <StackPanel Grid.Row="0" Spacing="6">
+        <StackPanel
+            Grid.Row="0"
+            Spacing="6">
+
             <TextBlock
                 Text="OAK Acreditación"
                 FontSize="32"
@@ -40,6 +43,7 @@
                 Text="Sistema de validación e impresión de etiquetas"
                 FontSize="16"
                 Opacity="0.65" />
+
         </StackPanel>
 
         <!-- Lectura del RUT -->
@@ -79,6 +83,7 @@
                     FontSize="16"
                     FontWeight="SemiBold"
                     Padding="28,12" />
+
             </Grid>
         </Border>
 
@@ -101,7 +106,10 @@
                     FontWeight="Bold"
                     Opacity="0.6" />
 
-                <StackPanel Grid.Row="1" Spacing="5">
+                <StackPanel
+                    Grid.Row="1"
+                    Spacing="5">
+
                     <TextBlock
                         Text="Nombre"
                         FontSize="14"
@@ -112,9 +120,13 @@
                         FontSize="30"
                         FontWeight="Bold"
                         TextWrapping="Wrap" />
+
                 </StackPanel>
 
-                <StackPanel Grid.Row="2" Spacing="5">
+                <StackPanel
+                    Grid.Row="2"
+                    Spacing="5">
+
                     <TextBlock
                         Text="Universidad"
                         FontSize="14"
@@ -124,6 +136,7 @@
                         Text="{Binding Universidad}"
                         FontSize="21"
                         TextWrapping="Wrap" />
+
                 </StackPanel>
 
                 <Border
@@ -137,14 +150,16 @@
                         FontSize="16"
                         FontWeight="SemiBold"
                         TextWrapping="Wrap" />
+
                 </Border>
+
             </Grid>
         </Border>
 
         <!-- Acciones -->
         <Grid
             Grid.Row="3"
-            ColumnDefinitions="Auto,*,Auto"
+            ColumnDefinitions="Auto,Auto,*,Auto"
             ColumnSpacing="12">
 
             <Button
@@ -155,13 +170,22 @@
                 FontSize="15" />
 
             <Button
-                Grid.Column="2"
+                Grid.Column="1"
+                Content="IMPRIMIR PRUEBA BROTHER"
+                Command="{Binding ImprimirPruebaCommand}"
+                Padding="24,12"
+                FontSize="15"
+                FontWeight="SemiBold" />
+
+            <Button
+                Grid.Column="3"
                 Content="ACREDITAR"
                 Command="{Binding AcreditarCommand}"
                 IsEnabled="{Binding PuedeAcreditar}"
                 Padding="32,12"
                 FontSize="16"
                 FontWeight="Bold" />
+
         </Grid>
 
     </Grid>

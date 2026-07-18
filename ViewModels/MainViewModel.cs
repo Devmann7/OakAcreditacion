@@ -9,6 +9,7 @@ namespace OakAcreditacion.ViewModels;
 public sealed class MainViewModel : ViewModelBase
 {
     private readonly InvitadoService _invitadoService = new();
+    private readonly BrotherPrintService _brotherPrintService = new();
 
     private string _rutIngresado = string.Empty;
     private string _nombreCompleto = "—";
@@ -21,9 +22,14 @@ public sealed class MainViewModel : ViewModelBase
     {
         BuscarCommand = new RelayCommand(Buscar);
         LimpiarCommand = new RelayCommand(Limpiar);
+
         AcreditarCommand = new RelayCommand(
             Acreditar,
             () => PuedeAcreditar
+        );
+
+        ImprimirPruebaCommand = new RelayCommand(
+            ImprimirPrueba
         );
 
         CargarBaseInvitados();
@@ -77,6 +83,8 @@ public sealed class MainViewModel : ViewModelBase
     public IRelayCommand LimpiarCommand { get; }
 
     public IRelayCommand AcreditarCommand { get; }
+
+    public IRelayCommand ImprimirPruebaCommand { get; }
 
     private void CargarBaseInvitados()
     {
@@ -161,6 +169,22 @@ public sealed class MainViewModel : ViewModelBase
             $"{InvitadoActual.FechaAcreditacion:HH:mm:ss}";
 
         PuedeAcreditar = false;
+    }
+
+    private void ImprimirPrueba()
+    {
+        Estado = "Enviando etiqueta de prueba...";
+
+        bool resultado = _brotherPrintService.ImprimirPrueba(
+            "Marcelo Fuica",
+            "Universidad OAK",
+            "17259973-7",
+            out string mensaje
+        );
+
+        Estado = resultado
+            ? $"Impresión correcta: {mensaje}"
+            : $"Error de impresión: {mensaje}";
     }
 
     private void LimpiarResultado()

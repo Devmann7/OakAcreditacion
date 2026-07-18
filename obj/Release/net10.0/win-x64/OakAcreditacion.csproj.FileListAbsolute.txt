@@ -242,3 +242,4 @@
 /Users/marcefeich/puntoNET/OakAcreditacion/obj/Release/net10.0/win-x64/OakAcreditacion.pdb
 /Users/marcefeich/puntoNET/OakAcreditacion/obj/Release/net10.0/win-x64/OakAcreditacion.genruntimeconfig.cache
 /Users/marcefeich/puntoNET/OakAcreditacion/obj/Release/net10.0/win-x64/ref/OakAcreditacion.dll
+/Users/marcefeich/puntoNET/OakAcreditacion/obj/Release/net10.0/win-x64/OakAcreditacion.sourcelink.json

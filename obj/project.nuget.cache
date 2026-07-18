@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "DG7qTR9hluI=",
+  "dgSpecHash": "4Kp5YLynW9U=",
   "success": true,
   "projectFilePath": "/Users/marcefeich/puntoNET/OakAcreditacion/OakAcreditacion.csproj",
   "expectedPackageFiles": [
@@ -40,10 +40,7 @@
     "/Users/marcefeich/.nuget/packages/sqlitepclraw.core/2.1.11/sqlitepclraw.core.2.1.11.nupkg.sha512",
     "/Users/marcefeich/.nuget/packages/sqlitepclraw.lib.e_sqlite3/2.1.11/sqlitepclraw.lib.e_sqlite3.2.1.11.nupkg.sha512",
     "/Users/marcefeich/.nuget/packages/sqlitepclraw.provider.e_sqlite3/2.1.11/sqlitepclraw.provider.e_sqlite3.2.1.11.nupkg.sha512",
-    "/Users/marcefeich/.nuget/packages/tmds.dbus.protocol/0.94.1/tmds.dbus.protocol.0.94.1.nupkg.sha512",
-    "/Users/marcefeich/.nuget/packages/microsoft.netcore.app.runtime.win-x64/10.0.10/microsoft.netcore.app.runtime.win-x64.10.0.10.nupkg.sha512",
-    "/Users/marcefeich/.nuget/packages/microsoft.aspnetcore.app.runtime.win-x64/10.0.10/microsoft.aspnetcore.app.runtime.win-x64.10.0.10.nupkg.sha512",
-    "/Users/marcefeich/.nuget/packages/microsoft.netcore.app.host.win-x64/10.0.10/microsoft.netcore.app.host.win-x64.10.0.10.nupkg.sha512"
+    "/Users/marcefeich/.nuget/packages/tmds.dbus.protocol/0.94.1/tmds.dbus.protocol.0.94.1.nupkg.sha512"
   ],
   "logs": [
     {
@@ -55,8 +52,7 @@
       "filePath": "/Users/marcefeich/puntoNET/OakAcreditacion/OakAcreditacion.csproj",
       "libraryId": "SQLitePCLRaw.lib.e_sqlite3",
       "targetGraphs": [
-        "net10.0",
-        "net10.0/win-x64"
+        "net10.0"
       ]
     }
   ]

@@ -7,35 +7,39 @@ namespace OakAcreditacion.Services;
 public sealed class BrotherPrintService
 {
     public bool ImprimirPrueba(
-        string rutaPlantilla,
         string nombre,
         string universidad,
         string contenidoQr,
         out string mensaje)
     {
+        mensaje = string.Empty;
+
         if (!OperatingSystem.IsWindows())
         {
             mensaje = "La impresión Brother solo está disponible en Windows.";
             return false;
         }
 
+        string rutaPlantilla = Path.Combine(
+            AppContext.BaseDirectory,
+            "Templates",
+            "EtiquetaAcreditacion.lbx");
+
         if (!File.Exists(rutaPlantilla))
         {
-            mensaje = $"No se encontró la plantilla: {rutaPlantilla}";
+            mensaje = $"No se encontró la plantilla:\n{rutaPlantilla}";
             return false;
         }
 
-        Type? tipoDocumento =
-            Type.GetTypeFromProgID("bpac.Document");
+        Type? tipoDocumento = Type.GetTypeFromProgID("bpac.Document");
 
         if (tipoDocumento is null)
         {
-            mensaje =
-                "No se encontró b-PAC. Verifique que esté instalado en Windows.";
+            mensaje = "b-PAC no está instalado o registrado correctamente.";
             return false;
         }
 
-        dynamic? documento = null;
+        object? documento = null;
 
         try
         {
@@ -47,48 +51,46 @@ public sealed class BrotherPrintService
                 return false;
             }
 
-            bool abierto = documento.Open(rutaPlantilla);
+            dynamic doc = documento;
+
+            bool abierto = doc.Open(rutaPlantilla);
 
             if (!abierto)
             {
-                mensaje = "b-PAC no pudo abrir la plantilla.";
+                mensaje = "No fue posible abrir la plantilla Brother.";
                 return false;
             }
 
-            documento.GetObject("NOMBRE").Text = nombre;
-            documento.GetObject("UNIVERSIDAD").Text = universidad;
-            documento.GetObject("QR").Text = contenidoQr;
+            doc.GetObject("NOMBRE").Text = nombre;
+            doc.GetObject("UNIVERSIDAD").Text = universidad;
+            doc.GetObject("QR").Text = contenidoQr;
 
-            documento.StartPrint("", 0);
-            documento.PrintOut(1, 0);
-            documento.EndPrint();
+            doc.StartPrint("", 0);
 
-            mensaje = "Etiqueta enviada correctamente a la impresora.";
+            doc.PrintOut(1, 0);
+
+            doc.EndPrint();
+
+            doc.Close();
+
+            mensaje = "Etiqueta enviada correctamente.";
+
             return true;
         }
         catch (COMException ex)
         {
-            mensaje = $"Error de comunicación con b-PAC: {ex.Message}";
+            mensaje = $"Error COM:\n{ex.Message}";
             return false;
         }
         catch (Exception ex)
         {
-            mensaje = $"Error al imprimir: {ex.Message}";
+            mensaje = $"Error:\n{ex.Message}";
             return false;
         }
         finally
         {
-            if (documento is not null)
+            if (documento != null && Marshal.IsComObject(documento))
             {
-                try
-                {
-                    documento.Close();
-                }
-                catch
-                {
-                    // No reemplazar el error principal.
-                }
-
                 Marshal.FinalReleaseComObject(documento);
             }
         }
