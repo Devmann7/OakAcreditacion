@@ -1,0 +1,168 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:OakAcreditacion.ViewModels"
+    x:Class="OakAcreditacion.Views.MainWindow"
+    x:DataType="vm:MainViewModel"
+    Width="900"
+    Height="650"
+    MinWidth="760"
+    MinHeight="560"
+    Title="OAK - Acreditación"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+
+    <Window.KeyBindings>
+        <KeyBinding
+            Gesture="Enter"
+            Command="{Binding BuscarCommand}" />
+    </Window.KeyBindings>
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid
+        Margin="32"
+        RowDefinitions="Auto,Auto,*,Auto"
+        RowSpacing="24">
+
+        <!-- Encabezado -->
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock
+                Text="OAK Acreditación"
+                FontSize="32"
+                FontWeight="Bold" />
+
+            <TextBlock
+                Text="Sistema de validación e impresión de etiquetas"
+                FontSize="16"
+                Opacity="0.65" />
+        </StackPanel>
+
+        <!-- Lectura del RUT -->
+        <Border
+            Grid.Row="1"
+            Padding="24"
+            CornerRadius="12"
+            Background="#F1F3F5">
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="12"
+                RowDefinitions="Auto,Auto"
+                RowSpacing="10">
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.ColumnSpan="2"
+                    Text="Escanee el QR o escriba el RUT"
+                    FontSize="16"
+                    FontWeight="SemiBold" />
+
+                <TextBox
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Text="{Binding RutIngresado}"
+                    PlaceholderText="Ejemplo: 15771316-7"
+                    FontSize="24"
+                    Height="54"
+                    VerticalContentAlignment="Center" />
+
+                <Button
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Content="BUSCAR"
+                    Command="{Binding BuscarCommand}"
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Padding="28,12" />
+            </Grid>
+        </Border>
+
+        <!-- Resultado -->
+        <Border
+            Grid.Row="2"
+            Padding="28"
+            CornerRadius="12"
+            BorderBrush="#D8DDE3"
+            BorderThickness="1">
+
+            <Grid
+                RowDefinitions="Auto,Auto,Auto,*,Auto"
+                RowSpacing="18">
+
+                <TextBlock
+                    Grid.Row="0"
+                    Text="DATOS DEL ASISTENTE"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Opacity="0.6" />
+
+                <StackPanel Grid.Row="1" Spacing="5">
+                    <TextBlock
+                        Text="Nombre"
+                        FontSize="14"
+                        Opacity="0.6" />
+
+                    <TextBlock
+                        Text="{Binding NombreCompleto}"
+                        FontSize="30"
+                        FontWeight="Bold"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Spacing="5">
+                    <TextBlock
+                        Text="Universidad"
+                        FontSize="14"
+                        Opacity="0.6" />
+
+                    <TextBlock
+                        Text="{Binding Universidad}"
+                        FontSize="21"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Border
+                    Grid.Row="4"
+                    Padding="16"
+                    CornerRadius="8"
+                    Background="#E9ECEF">
+
+                    <TextBlock
+                        Text="{Binding Estado}"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        TextWrapping="Wrap" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Acciones -->
+        <Grid
+            Grid.Row="3"
+            ColumnDefinitions="Auto,*,Auto"
+            ColumnSpacing="12">
+
+            <Button
+                Grid.Column="0"
+                Content="LIMPIAR"
+                Command="{Binding LimpiarCommand}"
+                Padding="24,12"
+                FontSize="15" />
+
+            <Button
+                Grid.Column="2"
+                Content="ACREDITAR"
+                Command="{Binding AcreditarCommand}"
+                IsEnabled="{Binding PuedeAcreditar}"
+                Padding="32,12"
+                FontSize="16"
+                FontWeight="Bold" />
+        </Grid>
+
+    </Grid>
+</Window>
