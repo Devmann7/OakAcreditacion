@@ -17,7 +17,7 @@
     <Window.KeyBindings>
         <KeyBinding
             Gesture="Enter"
-            Command="{Binding BuscarCommand}" />
+            Command="{Binding ProcesarEnterCommand}" />
     </Window.KeyBindings>
 
     <Design.DataContext>
