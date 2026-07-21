@@ -7,9 +7,9 @@
     x:Class="OakAcreditacion.Views.MainWindow"
     x:DataType="vm:MainViewModel"
     Width="900"
-    Height="650"
+    Height="730"
     MinWidth="760"
-    MinHeight="560"
+    MinHeight="680"
     Title="OAK - Acreditación"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
@@ -18,175 +18,298 @@
         <KeyBinding
             Gesture="Enter"
             Command="{Binding ProcesarEnterCommand}" />
+        <KeyBinding
+            Gesture="Escape"
+            Command="{Binding LimpiarCommand}" />
+        <KeyBinding
+            Gesture="Ctrl+F12"
+            Command="{Binding AbrirAdministradorCommand}" />
     </Window.KeyBindings>
 
     <Design.DataContext>
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <Grid
-        Margin="32"
-        RowDefinitions="Auto,Auto,*,Auto"
-        RowSpacing="24">
+    <!-- Contenedor principal y notificación flotante -->
+    <Grid>
 
-        <!-- Encabezado -->
-        <StackPanel
-            Grid.Row="0"
-            Spacing="6">
+        <!-- Contenido principal -->
+        <Grid
+            Margin="32"
+            RowDefinitions="Auto,Auto,Auto,*,Auto"
+            RowSpacing="20">
 
-            <TextBlock
-                Text="OAK Acreditación"
-                FontSize="32"
-                FontWeight="Bold" />
-
-            <TextBlock
-                Text="Sistema de validación e impresión de etiquetas"
-                FontSize="16"
-                Opacity="0.65" />
-
-        </StackPanel>
-
-        <!-- Lectura del RUT -->
-        <Border
-            Grid.Row="1"
-            Padding="24"
-            CornerRadius="12"
-            Background="#F1F3F5">
-
-            <Grid
-                ColumnDefinitions="*,Auto"
-                ColumnSpacing="12"
-                RowDefinitions="Auto,Auto"
-                RowSpacing="10">
+            <!-- Encabezado -->
+            <StackPanel
+                Grid.Row="0"
+                Spacing="5">
+         
+                <TextBlock
+                    Text="OAK Acreditación"
+                    FontSize="20"
+                    FontWeight="Bold" />
 
                 <TextBlock
-                    Grid.Row="0"
-                    Grid.ColumnSpan="2"
-                    Text="Escanee el QR o escriba el RUT"
+                    Text="Sistema de validación e impresión de etiquetas"
                     FontSize="16"
-                    FontWeight="SemiBold" />
+                    Opacity="0.65" />
 
-                <TextBox
-                    Grid.Row="1"
-                    Grid.Column="0"
-                    Text="{Binding RutIngresado}"
-                    PlaceholderText="Ejemplo: 15771316-7"
-                    FontSize="24"
-                    Height="54"
-                    VerticalContentAlignment="Center" />
+            </StackPanel>
+            
+            <!-- Bloque de Estadistica -->
+            <Border
+                Grid.Row="1"
+                IsVisible="{Binding MostrarEstadisticas}"
+                Padding="10"
+                CornerRadius="10"
+                Background="#EEF4F7">
 
-                <Button
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    Content="BUSCAR"
-                    Command="{Binding BuscarCommand}"
-                    FontSize="16"
-                    FontWeight="SemiBold"
-                    Padding="28,12" />
+                <Grid
+                    ColumnDefinitions="*,*,*,*">
 
-            </Grid>
-        </Border>
+                    <StackPanel
+                        Grid.Column="0"
+                        HorizontalAlignment="Center">
 
-        <!-- Resultado -->
-        <Border
-            Grid.Row="2"
-            Padding="28"
-            CornerRadius="12"
-            BorderBrush="#D8DDE3"
-            BorderThickness="1">
+                        <TextBlock
+                            Text="INVITADOS"
+                            FontWeight="Bold"
+                            Foreground="Blue"
+                            Opacity="0.6"/>
 
-            <Grid
-                RowDefinitions="Auto,Auto,Auto,*,Auto"
-                RowSpacing="18">
+                        <TextBlock
+                            Text="{Binding TotalInvitados}"
+                            FontSize="30"
+                            FontWeight="Bold"
+                            HorizontalAlignment="Center"/>
+                    </StackPanel>
 
-                <TextBlock
-                    Grid.Row="0"
-                    Text="DATOS DEL ASISTENTE"
-                    FontSize="14"
-                    FontWeight="Bold"
-                    Opacity="0.6" />
+                    <StackPanel
+                        Grid.Column="1"
+                        HorizontalAlignment="Center">
 
-                <StackPanel
-                    Grid.Row="1"
-                    Spacing="5">
+                        <TextBlock
+                            Text="ACREDITADOS"
+                            FontWeight="Bold"
+                            Foreground="Green"
+                            Opacity="0.6"/>
+
+                        <TextBlock
+                            Text="{Binding TotalAcreditados}"
+                            FontSize="30"
+                            FontWeight="Bold"
+                            HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Column="2"
+                        HorizontalAlignment="Center">
+
+                        <TextBlock
+                            Text="PENDIENTES"
+                            FontWeight="Bold"
+                            Foreground="#FF7B00"
+                            Opacity="0.6"/>
+
+                        <TextBlock
+                            Text="{Binding TotalPendientes}"
+                            FontSize="30"
+                            FontWeight="Bold"
+                            HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    
+                    <StackPanel
+                        Grid.Column="3"
+                        HorizontalAlignment="Center">
+
+                        <Button
+                            Content="📊"
+                            Command="{Binding ExportarReporteCommand}"
+                            HorizontalAlignment="Center"
+                            Margin="0,18,0,0"
+                            Padding="22,10"/>
+                    </StackPanel>
+                </Grid>
+                
+            </Border>
+            
+            <!-- Lectura del código -->
+            <Border
+                Grid.Row="2"
+                Padding="24"
+                CornerRadius="12"
+                Background="#F1F3F5">
+
+                <Grid
+                    ColumnDefinitions="*,Auto"
+                    ColumnSpacing="12"
+                    RowDefinitions="Auto,Auto,Auto"
+                    RowSpacing="10">
 
                     <TextBlock
-                        Text="Nombre"
-                        FontSize="14"
-                        Opacity="0.6" />
+                        Grid.Row="0"
+                        Grid.ColumnSpan="2"
+                        Text="Escanear QR o ingresar código"
+                        FontSize="16"
+                        FontWeight="SemiBold" />
 
-                    <TextBlock
-                        Text="{Binding NombreCompleto}"
-                        FontSize="30"
-                        FontWeight="Bold"
-                        TextWrapping="Wrap" />
+                    <TextBox
+                        x:Name="RutTextBox"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Text="{Binding RutIngresado}"
+                        PlaceholderText="Escanea el QR"
+                        FontSize="20"
+                        Height="54"
+                        VerticalContentAlignment="Center" />
 
-                </StackPanel>
-
-                <StackPanel
-                    Grid.Row="2"
-                    Spacing="5">
-
-                    <TextBlock
-                        Text="Universidad"
-                        FontSize="14"
-                        Opacity="0.6" />
-
-                    <TextBlock
-                        Text="{Binding Universidad}"
-                        FontSize="21"
-                        TextWrapping="Wrap" />
-
-                </StackPanel>
-
-                <Border
-                    Grid.Row="4"
-                    Padding="16"
-                    CornerRadius="8"
-                    Background="#E9ECEF">
-
-                    <TextBlock
-                        Text="{Binding Estado}"
+                    <Button
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Content="BUSCAR"
+                        Command="{Binding BuscarCommand}"
                         FontSize="16"
                         FontWeight="SemiBold"
-                        TextWrapping="Wrap" />
+                        Padding="28,12" />
 
-                </Border>
+                    <CheckBox
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"
+                        Content="Imprimir automáticamente al escanear"
+                        IsChecked="{Binding ImprimirAutomaticamente}"
+                        FontSize="15"
+                        Margin="0,4,0,0" />
+
+                </Grid>
+            </Border>
+
+            <!-- Datos del asistente -->
+            <Border
+                Grid.Row="3"
+                Padding="28"
+                CornerRadius="12"
+                BorderBrush="#D8DDE3"
+                BorderThickness="1">
+
+                <Grid
+                    RowDefinitions="Auto,Auto,Auto,*"
+                    RowSpacing="18">
+
+                    <TextBlock
+                        Grid.Row="0"
+                        Text="DATOS DEL ASISTENTE"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Opacity="0.6" />
+
+                    <StackPanel
+                        Grid.Row="1"
+                        Spacing="5">
+
+                        <TextBlock
+                            Text="Nombre"
+                            FontSize="14"
+                            Opacity="0.6" />
+
+                        <TextBlock
+                            Text="{Binding NombreCompleto}"
+                            FontSize="30"
+                            FontWeight="Bold"
+                            TextWrapping="Wrap" />
+
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="2"
+                        Spacing="5">
+
+                        <TextBlock
+                            Text="Universidad"
+                            FontSize="14"
+                            Opacity="0.6" />
+
+                        <TextBlock
+                            Text="{Binding Universidad}"
+                            FontSize="21"
+                            TextWrapping="Wrap" />
+
+                    </StackPanel>
+
+                </Grid>
+            </Border>
+
+            <!-- Acciones -->
+            <Grid
+                Grid.Row="4"
+                ColumnDefinitions="Auto,Auto,*,Auto"
+                ColumnSpacing="12">
+
+                <Button
+                    Grid.Column="0"
+                    Content="LIMPIAR"
+                    Command="{Binding LimpiarCommand}"
+                    Padding="24,12"
+                    FontSize="15" />
+
+                <Button
+                    Grid.Column="1"
+                    Content="IMPRIMIR PRUEBA BROTHER"
+                    Command="{Binding ImprimirPruebaCommand}"
+                    Padding="24,12"
+                    FontSize="15"
+                    FontWeight="SemiBold" />
+
+                <Button
+                    Grid.Column="3"
+                    Content="ACREDITAR"
+                    Command="{Binding AcreditarCommand}"
+                    IsEnabled="{Binding PuedeAcreditar}"
+                    Padding="32,12"
+                    FontSize="16"
+                    Background="#1E88E5"
+                    Foreground="White"
+                    FontWeight="Bold" />
+
+            </Grid>
+        </Grid>
+
+        <!-- Notificación flotante -->
+        <Border
+            IsVisible="{Binding MostrarNotificacion}"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            MaxWidth="420"
+            MinWidth="260"
+            Margin="0,18,18,0"
+            Padding="16,12"
+            CornerRadius="10"
+            Background="#20252B"
+            BoxShadow="0 5 18 0 #55000000"
+            ZIndex="100">
+
+            <Grid
+                ColumnDefinitions="Auto,*"
+                ColumnSpacing="10">
+
+                <Border
+                    Grid.Column="0"
+                    Width="10"
+                    Height="30"
+                    CornerRadius="5"
+                    Background="#60C689"
+                    VerticalAlignment="Center" />
+
+                <TextBlock
+                    Grid.Column="1"
+                    Text="{Binding Estado}"
+                    Foreground="White"
+                    FontSize="13"
+                    FontWeight="SemiBold"
+                    TextWrapping="Wrap"
+                    VerticalAlignment="Center" />
 
             </Grid>
         </Border>
-
-        <!-- Acciones -->
-        <Grid
-            Grid.Row="3"
-            ColumnDefinitions="Auto,Auto,*,Auto"
-            ColumnSpacing="12">
-
-            <Button
-                Grid.Column="0"
-                Content="LIMPIAR"
-                Command="{Binding LimpiarCommand}"
-                Padding="24,12"
-                FontSize="15" />
-
-            <Button
-                Grid.Column="1"
-                Content="IMPRIMIR PRUEBA BROTHER"
-                Command="{Binding ImprimirPruebaCommand}"
-                Padding="24,12"
-                FontSize="15"
-                FontWeight="SemiBold" />
-
-            <Button
-                Grid.Column="3"
-                Content="ACREDITAR"
-                Command="{Binding AcreditarCommand}"
-                IsEnabled="{Binding PuedeAcreditar}"
-                Padding="32,12"
-                FontSize="16"
-                FontWeight="Bold" />
-
-        </Grid>
 
     </Grid>
 </Window>

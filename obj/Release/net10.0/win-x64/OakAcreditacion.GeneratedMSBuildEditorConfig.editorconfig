@@ -9,7 +9,7 @@ build_property.AvaloniaNameGeneratorAttachDevTools = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.1.0
 build_property.AvaloniaPreviewerNetCoreToolPath = /Users/marcefeich/.nuget/packages/avalonia/12.1.0/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = /Users/marcefeich/puntoNET/OakAcreditacion/Assets/avalonia-logo.ico,/Users/marcefeich/puntoNET/OakAcreditacion/App.axaml,/Users/marcefeich/puntoNET/OakAcreditacion/Views/MainWindow.axaml
+build_property.AvaloniaResourcePaths = /Users/marcefeich/puntoNET/OakAcreditacion/Assets/avalonia-logo.ico,/Users/marcefeich/puntoNET/OakAcreditacion/Assets/OakDigitalIcon.ico,/Users/marcefeich/puntoNET/OakAcreditacion/Assets/OakDigitalIcon.png,/Users/marcefeich/puntoNET/OakAcreditacion/Assets/OakDigitalIcon.ico,/Users/marcefeich/puntoNET/OakAcreditacion/App.axaml,/Users/marcefeich/puntoNET/OakAcreditacion/Views/MainWindow.axaml,/Users/marcefeich/puntoNET/OakAcreditacion/Views/PasswordWindow.axaml
 build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
 build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
 build_property.CsWinRTComponent = 
@@ -37,4 +37,7 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [/Users/marcefeich/puntoNET/OakAcreditacion/Views/MainWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/marcefeich/puntoNET/OakAcreditacion/Views/PasswordWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

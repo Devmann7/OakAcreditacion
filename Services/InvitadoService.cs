@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using OakAcreditacion.Models;
+using ClosedXML.Excel;
 
 namespace OakAcreditacion.Services;
 
@@ -23,11 +24,25 @@ public sealed class InvitadoService
             );
         }
 
-        _invitados.Clear();
+        var invitadosNuevos = new List<Invitado>();
 
-        string[] lineas = File.ReadAllLines(ruta, Encoding.UTF8);
+        using var archivo = new FileStream(
+            ruta,
+            FileMode.Open,
+            FileAccess.Read,
+            FileShare.ReadWrite | FileShare.Delete
+        );
 
-        foreach (string linea in lineas.Skip(1))
+        using var lector = new StreamReader(
+            archivo,
+            Encoding.UTF8,
+            detectEncodingFromByteOrderMarks: true
+        );
+
+        // Omite el encabezado.
+        _ = lector.ReadLine();
+
+        while (lector.ReadLine() is string linea)
         {
             if (string.IsNullOrWhiteSpace(linea))
             {
@@ -41,28 +56,94 @@ public sealed class InvitadoService
                 continue;
             }
 
-            _invitados.Add(new Invitado
+            invitadosNuevos.Add(new Invitado
             {
                 Nombre = LimpiarCampoCsv(columnas[0]),
                 Apellido = LimpiarCampoCsv(columnas[1]),
-                Rut = RutService.Normalizar(LimpiarCampoCsv(columnas[2])),
+                Rut = NormalizarCodigo(
+                    LimpiarCampoCsv(columnas[2])
+                ),
                 Email = LimpiarCampoCsv(columnas[3]),
                 Universidad = LimpiarCampoCsv(columnas[4])
             });
         }
+
+        if (invitadosNuevos.Count == 0)
+        {
+            throw new InvalidDataException(
+                "El archivo no contiene invitados válidos."
+            );
+        }
+
+        /*
+        * La base activa solo se reemplaza después de que
+        * el archivo fue leído correctamente.
+        */
+        _invitados.Clear();
+        _invitados.AddRange(invitadosNuevos);
     }
 
-    public Invitado? BuscarPorRut(string rut)
+    public void CargarDesdeExcel(string ruta)
     {
-        string normalizado = RutService.Normalizar(rut);
+        if (!File.Exists(ruta))
+        {
+            throw new FileNotFoundException(
+                "No se encontró el archivo Excel de invitados.",
+                ruta
+            );
+        }
+        var invitadosNuevos = new List<Invitado>();
+        using var libro = new XLWorkbook(ruta);
+        var hoja = libro.Worksheets.First();
 
-        return _invitados.FirstOrDefault(
-            x => string.Equals(
-                x.Rut,
-                normalizado,
-                StringComparison.OrdinalIgnoreCase
-            )
+        foreach (var fila in hoja.RowsUsed().Skip(1))
+        {
+            string nombre = fila.Cell(1).GetString().Trim();
+            string apellido = fila.Cell(2).GetString().Trim();
+            string codigo = fila.Cell(3).GetString().Trim();
+            string email = fila.Cell(4).GetString().Trim();
+            string universidad = fila.Cell(5).GetString().Trim();
+
+            if (string.IsNullOrWhiteSpace(codigo))
+            {
+                continue;
+            }
+
+            invitadosNuevos.Add(new Invitado
+            {
+                Nombre = nombre,
+                Apellido = apellido,
+                Rut = NormalizarCodigo(codigo),
+                Email = email,
+                Universidad = universidad
+            });
+        }
+
+        if (invitadosNuevos.Count == 0)
+        {
+            throw new InvalidDataException(
+                "El archivo Excel no contiene invitados válidos."
+            );
+        }
+
+        _invitados.Clear();
+        _invitados.AddRange(invitadosNuevos);
+    }    
+
+    public Invitado? BuscarPorRut(string codigo)
+    {
+        string valorBuscado = NormalizarCodigo(codigo);
+
+        return Invitados.FirstOrDefault(invitado =>
+            NormalizarCodigo(invitado.Rut) == valorBuscado
         );
+    }
+
+    private static string NormalizarCodigo(string? valor)
+    {
+        return (valor ?? string.Empty)
+            .Trim()
+            .ToUpperInvariant();
     }
 
     private static string LimpiarCampoCsv(string valor)
